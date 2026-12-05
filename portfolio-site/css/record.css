@@ -88,6 +88,63 @@
   color: var(--ink-3);
 }
 
+/* Title progression within one chapter: newest first, joined by a hairline. */
+.ladder {
+  position: relative;
+  max-width: 22rem;
+  margin-top: var(--s-4);
+  padding-left: var(--s-4);
+  font-family: var(--font-label);
+  font-size: var(--step-xs);
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.ladder::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  bottom: 0.55em;
+  left: 0.2rem;
+  border-left: 1px solid var(--rule);
+}
+
+.ladder li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-block: 0.3rem;
+}
+
+.ladder li::before {
+  content: "";
+  position: absolute;
+  top: calc(0.3rem + 0.7em - 3px);
+  left: calc(0.2rem - 3px - var(--s-4));
+  width: 7px;
+  height: 7px;
+  background: var(--paper, #f2ede4);
+  border: 1px solid var(--ink-3);
+  transform: translateX(0.5px);
+}
+
+.ladder li:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ladder li:first-child::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.ladder__dates {
+  flex: none;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
 .pullquote {
   max-width: 28ch;
   margin-bottom: var(--s-6);

@@ -1,11 +1,19 @@
-import { resume } from "@/data/resume";
+import { findExperience, resume } from "@/data/resume";
 import { FadeIn } from "@/components/FadeIn";
 import { SectionHeader } from "@/components/SectionHeader";
 
-const [currentJob, previousJob] = resume.experience;
+const currentJob = findExperience("Pure Health");
+const walmart = findExperience("Walmart");
+const nineleaps = findExperience("Nineleaps");
 const [masters] = resume.education;
 
-function InlineLink({ href, children }: { href: string; children: React.ReactNode }) {
+interface InlineLinkProps {
+  href?: string;
+  children: React.ReactNode;
+}
+
+function InlineLink({ href, children }: InlineLinkProps) {
+  if (!href) return <b className="text-slate-lightest">{children}</b>;
   return (
     <a
       href={href}
@@ -26,17 +34,17 @@ export function AboutSection() {
         <div className="flex flex-col gap-10 md:flex-row md:gap-14">
           <div className="max-w-[600px] space-y-4 text-lg leading-snug text-slate md:text-[22px]">
             <p>
-              I&apos;m a <b className="text-slate-lightest">{resume.basics.role.toLowerCase()}</b> with 5+ years of
-              experience shipping production web applications. Most recently I was a {currentJob.role} at
-              <InlineLink href={currentJob.url}> {currentJob.company}</InlineLink>, where I built the conversational UI
-              for an enterprise RAG assistant, moved legacy AngularJS screens into a React micro-frontend
-              architecture, and engineered real-time notifications with SSE and Kafka. Before that, I led a frontend
-              team at <InlineLink href={previousJob.url}>{previousJob.tabLabel}</InlineLink>.
+              I&apos;m a <b className="text-slate-lightest">full-stack engineer</b> focused on systems where the
+              interface, the services, and the data must stay consistent: real-time notifications across browser
+              tabs, chat synchronized across devices, and AI answers verified against the data they retrieve.
             </p>
             <p>
-              I hold an M.S. in Software Engineering from <InlineLink href={masters.url}>{masters.school}</InlineLink>.
-              Lately I&apos;ve been building AI-powered and real-time products, like an agentic Formula 1 race
-              engineer and an iOS dating app with live chat.
+              I spent more than two years building supply chain and inventory platforms at
+              <InlineLink href={walmart.url}> {walmart.company}</InlineLink>, and before that led a five-engineer team
+              at <InlineLink href={nineleaps.url}>{nineleaps.tabLabel}</InlineLink>. I hold an M.S. in Software
+              Engineering from <InlineLink href={masters.url}>{masters.school}</InlineLink> and currently work as a{" "}
+              {currentJob.role.toLowerCase()} at {currentJob.company}. Outside work, I build F1 AI, an agentic
+              assistant for Formula 1 analysis.
             </p>
             <p>Here are some technologies I have been working with:</p>
             <ul className="arrow-list grid grid-cols-1 gap-x-6 gap-y-1 text-lg min-[480px]:grid-cols-2">

@@ -1,5 +1,5 @@
 // Single source of truth for portfolio content.
-// Mirrors public/Aditya_Murarka_Resume.pdf — update both together.
+// Mirrors portfolio-site/index.html and public/Aditya_Murarka_Resume.pdf — update them together.
 
 export interface Basics {
   name: string;
@@ -19,13 +19,20 @@ export interface Basics {
   heroImage?: string;
 }
 
+export interface TitleHeld {
+  title: string;
+  period: string;
+}
+
 export interface Experience {
   company: string;
   tabLabel: string;
-  url: string;
+  url?: string;
   role: string;
   period: string;
-  location: string;
+  location?: string;
+  /** Titles held at the company, most recent first. */
+  titles?: readonly TitleHeld[];
   bullets: readonly string[];
 }
 
@@ -33,7 +40,6 @@ export interface Project {
   title: string;
   subtitle: string;
   organization: string;
-  period: string;
   description: string;
   tech: readonly string[];
   github?: string;
@@ -82,7 +88,7 @@ export const resume: Resume = {
   basics: {
     name: "Aditya Murarka",
     firstName: "aditya",
-    role: "Software Engineer",
+    role: "Full-Stack & AI Engineer",
     heroImage: "/profile.png",
     location: "San Jose, CA",
     email: "adityamurarka14@gmail.com",
@@ -92,45 +98,61 @@ export const resume: Resume = {
       resume: "/Aditya_Murarka_Resume.pdf",
     },
     intro:
-      "Software engineer in San Jose, CA with 5+ years of experience building React and TypeScript applications, Python and Node.js APIs, and real-time, AI-powered systems.",
+      "Full-stack and AI engineer in San Jose, CA with 5+ years building React and TypeScript front ends, Java, Python, and Node.js services, real-time systems, and now AI agents that cite their sources.",
     summary:
-      "Software Engineer with 5+ years of experience developing React and TypeScript applications, Python and Node.js APIs, and real-time systems. Skilled in micro frontend architecture, WebSockets, event-driven integrations, AI agents, SQL, performance optimization, and CI/CD. Delivered measurable gains in application performance, test coverage, code reuse, and cloud efficiency.",
-    openTo: "Open to full-time software engineering roles in the U.S.",
+      "Full-stack and AI engineer in San Jose, CA with 5+ years building React and TypeScript front ends, Java, Python, and Node.js services, real-time systems, and AI agents. Previously at Walmart Global Tech and Nineleaps.",
+    openTo: "Open to full-time full-stack and AI engineering roles in the U.S.",
   },
 
   aboutTech: [
     "TypeScript",
     "React / Next.js",
-    "Python",
+    "Java / Spring Boot",
+    "Python / FastAPI",
     "Node.js",
-    "FastAPI",
-    "LangChain",
+    "LangChain & MCP",
     "Kafka",
     "PostgreSQL",
   ],
 
   highlights: [
-    { metric: "30%", label: "faster screens after the React micro-frontend migration" },
-    { metric: "93%", label: "unit and component test coverage" },
-    { metric: "15%", label: "reduction in cloud spend from analytics dashboards" },
-    { metric: "30%", label: "less duplicate UI code via a shared component library" },
+    { metric: "3 min", label: "to edit club allocation parameters, down from 30, after I built bulk item editing" },
+    { metric: "80+", label: "screens instrumented with Adobe Analytics, grown from a 20-screen MVP I led" },
+    { metric: "93%", label: "frontend test coverage, alongside Java unit tests for Spring Boot services" },
+    { metric: "~15%", label: "lower cloud spend in the affected area, after my dashboards exposed idle resources" },
   ],
 
   experience: [
+    {
+      company: "Pure Health Culture",
+      tabLabel: "Pure Health",
+      role: "Web Developer",
+      period: "Sep 2026 – Present",
+      bullets: [
+        "Built and launched 10+ responsive Squarespace pages and sections, translating Figma designs into production-ready layouts across desktop and mobile while keeping the brand and design system consistent.",
+        "Wrote custom CSS and JavaScript for navigation, tabs, accessibility, responsive behavior, gated member pages, and a Calendly integration, and resolved dozens of UI, content, and cross-device defects found in QA.",
+        "Refined the B2B and B2C page structure, accessibility, SEO configuration, forms, membership flows, and reusable styling patterns, working with design and business stakeholders on what was feasible and how to build it.",
+      ],
+    },
     {
       company: "Walmart Global Tech",
       tabLabel: "Walmart",
       url: "https://tech.walmart.com/",
       role: "Software Engineer III",
       period: "Mar 2022 – Jul 2024",
-      location: "Bangalore, India",
+      location: "Bengaluru, India",
       bullets: [
-        "Designed and developed the conversational UI for an enterprise RAG assistant, supporting multi-turn natural-language queries over supply chain and inventory data with streaming responses and dynamic rendering of text, tables, and interactive charts.",
-        "Modernized legacy AngularJS screens and JavaScript modules into React and TypeScript within a Module Federation micro-frontend architecture, improving screen performance by up to 30%.",
-        "Engineered a real-time notification system using React, Server-Sent Events (SSE), Kafka, and Spring Boot; leveraged SharedWorker to coordinate connections across browser tabs and synchronize notifications without redundant polling.",
-        "Led an Adobe Analytics proof of concept and 20-screen MVP, guiding instrumentation across 80+ screens; developed supply chain dashboards exposing idle resources and supporting a 15% reduction in cloud spend.",
-        "Performed root-cause analysis and rollback of a failed shared component library release, improving versioning and release coordination practices across teams.",
-        "Raised unit and component test coverage to 93% using Jest, React Testing Library, and API mocking; resolved accessibility findings identified by external WCAG audits.",
+        "Developed Spring Boot REST APIs and Kafka consumers that process events from upstream producers and deliver real-time notifications for supply chain applications, with OAuth-based authentication and role-based access control (RBAC).",
+        "Built real-time notifications across browser tabs: one Server-Sent Events connection owned by a SharedWorker and shared with every open tab over MessagePorts, reconnecting after failures and recovering missed events through REST APIs.",
+        "Designed and developed the conversational UI for an enterprise RAG assistant and its integration with backend AI services: multi-turn conversations over supply chain and inventory data, streaming responses, and dynamic tables and interactive charts.",
+        "Built bulk editing for item parameters in Omni Item Allocation, cutting the time to edit club allocation parameters from 30 minutes to 3; also built forecasting parameters on the item page, multi-market support, and a notifications panel for carrier and SFC alerts.",
+        "Built spreadsheet-style inline multi-value editing for structured enterprise data: paste many values at once, with normalization, validation, and a review of previous against proposed values before saving.",
+        "Rebuilt legacy AngularJS screens in React and TypeScript within a Module Federation micro-frontend architecture, preserving business functionality during an incremental rollout.",
+        "Compared Mixpanel, Google Analytics, and other options, selected Adobe Analytics, and led a proof of concept and 20-screen MVP; instrumented the first 8+ feature screens, trained teammates, and guided instrumentation across 80+ screens.",
+        "Built resource-utilization dashboards that informed infrastructure-team changes, lowering cloud spend in the affected area by about 15%.",
+        "Added Java unit tests for Spring Boot services, raised frontend test coverage to 93% with Jest and React Testing Library, and reduced critical code-quality issues to zero. Coordinated the rollback of a failed shared component library release and set clearer verification steps. Deployed through Jenkins pipelines to Kubernetes workloads on Walmart Cloud Native Platform.",
+        "Worked with external accessibility auditors to resolve their findings: clearer ARIA labeling, keyboard navigation, and focus management across React screens.",
+        "Helped introduce Vite into an existing Babel-based project to speed up builds and local iteration; took part in frontend architecture decisions and release planning, reviewed code, and mentored engineers.",
       ],
     },
     {
@@ -139,13 +161,26 @@ export const resume: Resume = {
       url: "https://www.nineleaps.com/",
       role: "Software Engineer I",
       period: "Aug 2019 – Mar 2022",
-      location: "Bangalore, India",
+      location: "Bengaluru, India",
+      titles: [
+        { title: "Software Developer Engineer 1", period: "2021–22" },
+        { title: "Member of Technical Staff III", period: "2020–21" },
+        { title: "Member of Technical Staff II", period: "2019–20" },
+        { title: "Intern", period: "2019" },
+      ],
       bullets: [
-        "Led and mentored a five-engineer team delivering SPRY, a sports compliance platform; owned sprint planning, technical scoping, client communication, and releases.",
-        "Developed React and Redux workflows for contracts, multi-step forms, file uploads, and earnings dashboards, integrating frontend features with backend services.",
-        "Built a shared Storybook component library, introduced ESLint and Prettier standards, and organized code into a Yarn Workspaces monorepo, reducing duplicate UI code by 30%.",
-        "Architected a TypeScript-based content management platform using Redux-Saga, React Router, recursive tree navigation, and reusable widgets for non-technical content authors.",
-        "Improved page-load performance through route-level code splitting and bundle optimization; used Lighthouse audits to investigate regressions and guide frontend improvements.",
+        "Led and mentored a five-engineer team delivering SPRY, a sports compliance platform, from sprint planning and scoping to client calls and releases.",
+        "Built React and Redux interfaces for contract management and multi-step disclosure forms, with file uploads and interactive earnings dashboards, managing shared state across long workflows and integrating each screen with backend APIs.",
+        "With the team and the client, prioritized seven or eight of ten planned workflows and deferred the rest, so the release kept its testing time.",
+        "Built a shared React component library documented in Storybook, organized in a Yarn Workspaces monorepo with shared ESLint and Prettier standards, reducing duplicate UI code by about 30%.",
+        "Reduced the JavaScript loaded up front with route-level code splitting (React.lazy and dynamic imports), Webpack bundle analysis, tree shaking, and lighter replacements for heavy libraries.",
+        "Investigated First Contentful Paint and Cumulative Layout Shift with Lighthouse: deferred noncritical resources, reserved image dimensions, fixed shifts from asynchronously rendered content, and tuned font loading.",
+        "Added section-level loading states so each part of a data-heavy page renders as soon as its own API responds, and virtualized infinite scrolling for large datasets that restores scroll position on navigation.",
+        "Built a TypeScript content platform for nontechnical authors, with recursive tree navigation, reusable editing widgets, and Redux-Saga for asynchronous state.",
+        "Implemented fixes for Content Security Policy, cross-site scripting, and cross-site request forgery findings from an external security audit of a client application.",
+        "Internationalized a client application’s interface across locales, and integrated Razorpay subscription payments into apnaIAS, an education technology platform.",
+        "Helped set shared code review conventions (blocking, non-blocking, and nit comments) backed by linting, formatting, and Sonar quality checks.",
+        "Started as an intern on a survey management system, building survey creation, feedback collection, and survey management workflows.",
       ],
     },
   ],
@@ -153,42 +188,47 @@ export const resume: Resume = {
   projects: [
     {
       title: "F1 AI",
-      subtitle: "Agentic Race Engineer Assistant",
-      organization: "Personal project",
-      period: "May 2025 – Jul 2025",
+      subtitle: "Agentic AI Assistant for Formula 1",
+      organization: "Personal project · In active development",
       description:
-        "An AI Formula 1 race engineer built on LangChain and Groq that orchestrates 15 specialized tools for race analysis, live telemetry, strategy, and ML predictions. Answers are grounded in FIA regulations and 75+ years of race records through pgvector retrieval, cross-encoder reranking, and constrained text-to-SQL, and 11 tools are exposed to external AI clients over MCP.",
-      tech: ["Next.js", "FastAPI", "LangChain", "Groq", "Supabase pgvector", "WebSockets", "MCP"],
+        "An agentic assistant that answers Formula 1 questions only from data it has retrieved. A custom agent loop selects from 16 specialized tools — race analysis, lap-telemetry comparison, race prediction, read-only SQL over 75+ years of results, and regulation search — streams its progress to the interface, and fails over to a secondary model automatically. Aggregates computed in code and an automated checker for every driver–team claim keep answers grounded; 10 tools are callable from Claude Desktop and Cursor over MCP. I own the product, architecture, and data design; implementation is done with AI coding agents, gated by tests and CI.",
+      tech: ["Next.js", "FastAPI", "DeepSeek", "Gemini", "LangChain", "Supabase pgvector", "scikit-learn", "MCP", "GitHub Actions"],
       github: "https://github.com/amurark3/F1-AI",
       live: "https://f1-ai-delta.vercel.app",
     },
     {
       title: "Elastic Face Recognition",
-      subtitle: "Image Pipeline on AWS",
-      organization: "Arizona State University",
-      period: "Aug 2025 – Dec 2025",
+      subtitle: "One Service, Three AWS Architectures",
+      organization: "Arizona State University · Solo project",
       description:
-        "A face-recognition image pipeline built three ways on AWS: a Flask web tier on EC2 that streams uploads to S3 and passes only image keys through SQS to up to 15 EC2 workers, scaled to zero by a custom queue-depth autoscaler; serverless Lambda functions packaged as container images in ECR; and face detection moved to an AWS IoT Greengrass edge device over MQTT.",
-      tech: ["AWS S3", "EC2", "SQS", "Lambda", "ECR", "IoT Greengrass", "Python", "PyTorch"],
+        "A face-recognition service implemented three ways for a graduate cloud computing course. On EC2, a Flask web tier stores uploads in S3 and queues only their keys in SQS for up to 15 workers, scaled by a custom queue-depth controller because AWS Auto Scaling was prohibited. On Lambda, detection and recognition run as container images from ECR. At the edge, an AWS IoT Greengrass device answers frames without faces locally. The course set the architecture and provided the recognition model; I implemented the services and configured every AWS resource.",
+      tech: ["AWS S3", "EC2", "SQS", "Lambda", "ECR", "IAM", "IoT Greengrass", "Python", "Flask", "PyTorch", "Docker", "MQTT"],
     },
     {
       title: "WeVibe",
       subtitle: "iOS Dating App",
-      organization: "Arizona State University",
-      period: "Jan 2026 – May 2026",
+      organization: "Arizona State University · Team project",
       description:
-        "End-to-end product flows across a SwiftUI iOS client and a Node.js, Express, and TypeScript backend: Firebase auth, onboarding, photo uploads, location sync, and matchmaking. Real-time Socket.IO chat with typing indicators, unread badges, queue recovery, and FCM push notifications, plus Gemini-powered bio generation with daily rate limits.",
+        "Pairs two nearby users in a 24-hour chat with a limit of 20 messages each; it becomes a match only if both opt in. I developed most of the SwiftUI client — authentication, onboarding, profiles, photos, location, the matchmaking queue, and chat — including its Socket.IO real-time layer, and extended the Node.js backend with photo uploads, location sync, push notifications, message pagination, Apple Sign-In token revocation, and rate limiting for AI-generated bios.",
       tech: ["SwiftUI", "Node.js", "Express", "TypeScript", "Prisma", "PostgreSQL", "Socket.IO", "Firebase"],
     },
     {
       title: "Gotham Watch",
-      subtitle: "Crime Analysis Platform",
-      organization: "Arizona State University",
-      period: "Oct 2024 – Dec 2024",
+      subtitle: "Crime Analytics on a Knowledge Graph",
+      organization: "Arizona State University · Team project",
       description:
-        "An interactive crime analysis platform with React data visualizations, powered by Python and Flask APIs running SPARQL queries over a GraphDB knowledge graph and deployed on Microsoft Azure.",
+        "Makes FBI county crime data (2011–2014) explorable through an interactive heat map and filters. I cleaned the data with pandas, modeled it with an OWL ontology as about 400,000 RDF triples in GraphDB on Azure, normalized inconsistent county FIPS codes so related records resolve to one graph node, and built the Flask API that turns filters into SPARQL and the React interface. Teammates contributed to the written report.",
       tech: ["React", "Python", "Flask", "SPARQL", "GraphDB", "Azure"],
       github: "https://github.com/amurark3/gotham-watch",
+    },
+    {
+      title: "MoneyNest",
+      subtitle: "Financial Literacy Through Games",
+      organization: "Hackathon project",
+      description:
+        "A game-based financial literacy platform in English and Spanish for gig workers, students, immigrants, retirees, and single parents. Claude turns an opening conversation into a structured financial profile and health score; users then learn through Wealth Farm, an investing simulation on historical market data with personalized feedback from Claude, Term Match, and FinWord, a Wordle-style vocabulary game, earning XP on a shared leaderboard.",
+      tech: ["Next.js", "React", "TypeScript", "Vercel AI SDK", "Claude", "Zod", "Supabase", "Tailwind CSS"],
+      github: "https://github.com/ak-asu/ihack",
     },
   ],
 
@@ -198,17 +238,24 @@ export const resume: Resume = {
       items: ["JavaScript", "TypeScript", "Python", "Java", "SQL", "Swift", "SPARQL"],
     },
     {
+      category: "AI & Machine Learning",
+      items: [
+        "LangChain", "Vercel AI SDK", "Agentic AI", "RAG", "Structured Outputs", "MCP", "Claude", "DeepSeek",
+        "Gemini", "Groq", "pgvector", "scikit-learn", "PyTorch", "NumPy", "Pandas",
+      ],
+    },
+    {
       category: "Frontend",
       items: [
-        "React.js", "Next.js", "Redux", "Zustand", "React Router", "SWR", "Tailwind CSS",
-        "Material UI", "Storybook", "HTML5", "CSS3", "Responsive Design", "SwiftUI",
+        "React", "Next.js", "Redux", "Zustand", "React Router", "SWR", "Tailwind CSS", "Material UI",
+        "Squarespace", "Figma", "Storybook", "HTML5", "CSS3", "Responsive Design", "SwiftUI",
       ],
     },
     {
       category: "Backend & Data",
       items: [
-        "Node.js", "Express", "FastAPI", "Spring Boot", "REST APIs", "GraphQL", "PostgreSQL",
-        "Supabase", "SQLite", "Firebase", "Prisma ORM", "Flask", "OAuth", "SSO", "JWT", "pgvector",
+        "Node.js", "Express", "FastAPI", "Spring Boot", "REST", "GraphQL", "PostgreSQL", "Supabase", "SQLite",
+        "Firebase", "Prisma", "Flask", "Zod", "OAuth", "RBAC", "SSO", "JWT", "pgvector",
       ],
     },
     {
@@ -216,24 +263,21 @@ export const resume: Resume = {
       items: ["S3", "EC2", "SQS", "Lambda", "ECR", "IAM", "IoT Greengrass"],
     },
     {
-      category: "Real-Time & AI",
-      items: [
-        "WebSockets", "Server-Sent Events (SSE)", "Kafka", "SharedWorker", "Socket.IO", "asyncio", "MQTT",
-        "LangChain", "Agentic AI", "RAG", "MCP", "Groq", "scikit-learn", "PyTorch", "NumPy", "Pandas",
-      ],
+      category: "Real-Time",
+      items: ["WebSockets", "Server-Sent Events", "Kafka", "SharedWorker", "Socket.IO", "asyncio", "MQTT"],
     },
     {
       category: "Architecture & Performance",
       items: [
-        "Micro Frontends", "Module Federation", "React Server Components", "Webpack",
-        "Code Splitting", "Lazy Loading", "Core Web Vitals", "Lighthouse", "WCAG",
+        "Micro Frontends", "Module Federation", "React Server Components", "Webpack", "Code Splitting",
+        "Lazy Loading", "Core Web Vitals", "Lighthouse", "SEO", "WCAG",
       ],
     },
     {
-      category: "Testing & Cloud",
+      category: "Cloud, DevOps & Testing",
       items: [
-        "Jest", "React Testing Library", "pytest", "Git", "CI/CD", "GitHub Actions", "Docker",
-        "Azure", "Vercel", "Render", "ESLint", "Ruff", "Adobe Analytics",
+        "Jest", "React Testing Library", "pytest", "Git", "CI/CD", "GitHub Actions", "Jenkins", "Kubernetes",
+        "WCNP", "Docker", "Azure", "Vercel", "Render", "ESLint", "Ruff", "Adobe Analytics",
       ],
     },
   ],
@@ -261,25 +305,40 @@ export const resume: Resume = {
     {
       title: "Excellence Award",
       organization: "Walmart Global Tech",
-      date: "May 2023",
-      detail: "Omni Item Allocation features, performance optimizations, and analytics tracking.",
+      date: "2023",
+      detail:
+        "Individual award for work on Omni Item Allocation: bulk editing for item parameters (club allocation edits cut from 30 minutes to 3), allocation features, an Adobe Analytics rollout, code coverage above 85%, and zero critical code-quality issues.",
+    },
+    {
+      title: "Team Award",
+      organization: "Walmart Global Tech India",
+      date: "Jan 2023",
+      detail: "Recognized under the “Reuse over Reinvention” value for contributions to Omni Item Allocation.",
+    },
+    {
+      title: "“Feather on the Hat” Awards",
+      organization: "Nineleaps",
+      date: "2019–22",
+      detail: "Received multiple times during my years at Nineleaps.",
     },
     {
       title: "Spotlight Award",
       organization: "Nineleaps",
       date: "Mar 2021",
-      detail: "Outstanding project execution and team collaboration.",
+      detail: "Awarded as a Member of Technical Staff III.",
     },
     {
-      title: "Hackathon Champion — “Million Dollar Idea”",
+      title: "“Million Dollar Idea” Hackathon",
       organization: "Nineleaps",
       date: "Jun 2019",
-      detail: "Innovative business solution.",
-    },
-    {
-      title: "“Feather on the Hat” Awards",
-      organization: "Nineleaps",
-      detail: "Multiple recognitions for consistent high performance and work quality.",
+      detail: "Winning entry, submitted as an intern.",
     },
   ],
 };
+
+/** Looks up an experience entry by its tab label; throws if missing so a content edit can't silently break the page. */
+export function findExperience(tabLabel: string): Experience {
+  const job = resume.experience.find((entry) => entry.tabLabel === tabLabel);
+  if (!job) throw new Error(`No experience entry with tab label "${tabLabel}"`);
+  return job;
+}

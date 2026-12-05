@@ -37,7 +37,7 @@ function ProjectCard({ project }: { project: Project }) {
       </h3>
       <p className="mb-3 text-base text-mint">{project.subtitle}</p>
       <p className="mb-2 text-sm uppercase tracking-wider text-slate">
-        {project.organization} · <span className="whitespace-nowrap">{project.period}</span>
+        {project.organization}
       </p>
       <p className="pb-8 text-lg leading-snug text-slate">{project.description}</p>
 

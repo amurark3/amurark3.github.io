@@ -78,18 +78,32 @@ export function ExperienceSection() {
           >
             <h3 className="text-[22px] font-bold leading-tight md:text-[28px]">
               <span className="text-slate-lightest">{job.role} </span>
-              <a
-                href={job.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-mint transition-colors hover:text-slate-lightest"
-              >
-                @ {job.company}
-              </a>
+              {job.url ? (
+                <a
+                  href={job.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-mint transition-colors hover:text-slate-lightest"
+                >
+                  @ {job.company}
+                </a>
+              ) : (
+                <span className="text-mint">@ {job.company}</span>
+              )}
             </h3>
             <p className="mt-1 text-lg text-slate">
-              {job.period} · {job.location}
+              {job.period}
+              {job.location && ` · ${job.location}`}
             </p>
+            {job.titles && (
+              <ol aria-label={`Titles held at ${job.tabLabel}`} className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-base text-slate-light">
+                {job.titles.map(({ title, period }) => (
+                  <li key={title}>
+                    {title} <span className="text-mint">{period}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
             <ul className="arrow-list mt-6 max-w-[650px] space-y-4 text-lg leading-snug text-slate">
               {job.bullets.map((bullet, index) => (
                 <FadeIn key={bullet} as="li" delayMs={(index + 1) * 80}>
