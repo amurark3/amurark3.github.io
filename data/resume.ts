@@ -305,7 +305,7 @@ export const resume: Resume = {
     {
       title: "Excellence Award",
       organization: "Walmart Global Tech",
-      date: "2023",
+      date: "May 2023",
       detail:
         "Individual award for work on Omni Item Allocation: bulk editing for item parameters (club allocation edits cut from 30 minutes to 3), allocation features, an Adobe Analytics rollout, code coverage above 85%, and zero critical code-quality issues.",
     },
