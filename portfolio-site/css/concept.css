@@ -1,0 +1,106 @@
+/* Transit map: a light, signage-style page. One route map, three lines, a train that follows the reader. */
+:root {
+  color-scheme: light;
+  --bg: oklch(97.5% 0.004 95);
+  --bg-2: oklch(94.5% 0.006 95);
+  --surface: oklch(99% 0.002 95);
+  --ink: oklch(21% 0.012 260);
+  --ink-2: oklch(33% 0.012 260);
+  --muted: oklch(48% 0.012 260);
+  --rule: oklch(88% 0.006 260);
+  --rule-strong: oklch(75% 0.01 260);
+  --edu: oklch(50% 0.16 255);
+  --work: oklch(52% 0.14 155);
+  --proj: oklch(55% 0.2 27);
+  --accent: var(--ink);
+  --accent-ink: var(--bg);
+  --accent-btn: var(--ink);
+  --accent-btn-ink: var(--bg);
+  --font: "Overpass", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Overpass", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 900;
+  --radius: 10px;
+}
+
+/* Hero */
+.hero { padding-block: var(--s-9) var(--s-8); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: center; }
+.hero h1 { letter-spacing: -0.03em; }
+.hero__portrait { justify-self: end; width: min(100%, 400px); padding: var(--s-3); border-radius: 18px; background: var(--surface); border: 1px solid var(--rule); }
+
+/* Journey: the map on the left stays in view; the stations scroll on the right */
+.journey { padding-block: var(--s-8) var(--s-9); border-top: 1px solid var(--rule); }
+.journey__grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--s-8); }
+.map { display: none; }
+.has-map .map {
+  display: flex; flex-direction: column; gap: var(--s-4); align-self: start;
+  position: sticky; top: calc(var(--nav-h) + var(--s-5)); height: calc(100svh - var(--nav-h) - var(--s-7));
+}
+.map__legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-size: 0.875rem; font-weight: 700; color: var(--ink); }
+.legend { display: flex; align-items: center; gap: var(--s-2); }
+.legend::before { content: ""; width: 22px; height: 6px; border-radius: 3px; background: var(--line); }
+.legend--edu, .station--edu { --line: var(--edu); }
+.legend--work, .station--work { --line: var(--work); }
+.map__frame { position: relative; flex: 1; min-height: 0; }
+.map__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.seg { fill: none; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.seg--base { opacity: 0.22; }
+.seg--edu { stroke: var(--edu); }
+.seg--work { stroke: var(--work); }
+.seg--proj { stroke: var(--proj); }
+.stop circle { fill: var(--surface); stroke: var(--ink); stroke-width: 3; transition: r 240ms var(--ease-out), fill 240ms var(--ease-out); }
+.stop.is-visited circle { fill: var(--ink); }
+.stop.is-current circle { r: 11; fill: var(--surface); stroke-width: 4; }
+.stop text { fill: var(--muted); font-family: var(--font); font-size: 13px; font-weight: 600; }
+.stop .stop__year { font-weight: 800; font-size: 12px; }
+.stop.is-current text { fill: var(--ink); font-weight: 800; }
+.stop--now circle { stroke-width: 4; }
+.stop--now text { fill: var(--ink); }
+.stop a { cursor: pointer; }
+.train rect { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
+.train .train__window { fill: var(--bg); stroke: none; }
+
+/* Stations */
+.station { position: relative; padding-block: var(--s-8) var(--s-9); min-height: 72svh; }
+.station + .station { border-top: 1px solid var(--rule); }
+.station__sign { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-5); padding-top: var(--s-4); border-top: 10px solid var(--line); border-radius: 2px; }
+.station__year { color: var(--line); font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 900; line-height: 0.9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.station__tags { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.station__line, .station__now { padding: var(--s-1) var(--s-3); border-radius: 999px; font-size: 0.875rem; font-weight: 700; }
+.station__line { background: var(--line); color: var(--surface); }
+.station__now { background: var(--ink); color: var(--surface); }
+.station--current .station__sign { border-top-width: 14px; }
+.story { margin-top: var(--s-6); }
+/* Personal project: outside the route, on its own red line */
+.project .band__title { display: flex; align-items: center; gap: var(--s-4); }
+.project .band__title::before { content: ""; width: clamp(40px, 6vw, 72px); height: 10px; border-radius: 5px; background: var(--proj); }
+.f1 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-6); margin-top: var(--s-7); }
+.f1__head { display: grid; align-content: start; gap: var(--s-3); }
+.f1 h3 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; letter-spacing: -0.03em; }
+.f1__ctx { color: var(--proj); }
+.project .points li::before { background: var(--proj); height: 4px; border-radius: 2px; }
+.station .points li::before { height: 4px; border-radius: 2px; }
+
+.skillset { border-top-color: var(--edu); }
+.skillset:nth-child(3n + 2) { border-top-color: var(--work); }
+.skillset:nth-child(3n) { border-top-color: var(--proj); }
+
+/* Under 60rem the map turns sideways and sticks to the top of the screen */
+@media (max-width: 60rem) {
+  .nav { position: static; }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .hero__portrait { order: -1; justify-self: start; width: 148px; padding: var(--s-2); border-radius: 14px; }
+  .journey__grid { display: block; }
+  .has-map .map {
+    top: 0; z-index: 10; height: 92px; gap: 0; margin-inline: calc(-1 * var(--pad)); padding: var(--s-2) var(--pad) 0;
+    background: var(--bg); border-bottom: 1px solid var(--rule);
+  }
+  .map__legend { display: none; }
+  .seg { stroke-width: 6; }
+  .stop.is-current circle { r: 9; }
+  .stop text { font-size: 11px; }
+  .station { min-height: 0; padding-block: var(--s-7) var(--s-8); }
+  .f1 { grid-template-columns: minmax(0, 1fr); }
+  .story { margin-top: var(--s-5); }
+}
