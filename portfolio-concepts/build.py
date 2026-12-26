@@ -198,6 +198,8 @@ def page(concept: str, src: dict, main: str, scripts: str) -> str:
   </footer>
 
 {scripts}
+  <script data-goatcounter="https://personal-portfolio.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 """
