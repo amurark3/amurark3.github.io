@@ -242,6 +242,15 @@ def transit(src: dict) -> str:
     return page("transit", src, main, '  <script src="js/content.js" defer></script>\n  <script src="js/concept.js" defer></script>')
 
 
+def open_in_new_tab(html: str) -> str:
+    """Open external sites and PDFs in a new tab; leave section and mailto links alone."""
+    return re.sub(
+        r'(<a\b[^>]*\bhref="(?:https?://[^"]*|[^":#]*\.pdf)")',
+        r'\1 target="_blank" rel="noopener"',
+        html,
+    )
+
+
 def main() -> None:
     src = read_source()
     out = OUT
@@ -251,7 +260,7 @@ def main() -> None:
     shutil.copy(ROOT / "shared" / "content.js", out / "js" / "content.js")
     for f in ("favicon.svg", "Aditya_Murarka_Resume.pdf", "images/portrait.jpg"):
         shutil.copy(SRC / f, out / f)
-    (out / "index.html").write_text(transit(src))
+    (out / "index.html").write_text(open_in_new_tab(transit(src)))
     print("built", out / "index.html")
 
 
